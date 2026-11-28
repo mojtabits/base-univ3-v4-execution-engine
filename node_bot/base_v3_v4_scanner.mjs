@@ -12,7 +12,7 @@
 
 export const BASE_CHAIN_ID = 8453;
 export const BASE_WETH = "0x4200000000000000000000000000000000000006";
-export const BASE_UNIV3_FACTORY = "0x33128a8f178869897dc68ed026d694621f6fdfd";
+export const BASE_UNIV3_FACTORY = "0x33128a8fc17869897dce68ed026d694621f6fdfd";
 export const BASE_UNIV4_POOL_MANAGER = "0x498581ff718922c3f8e6a244956af099b2652b2b";
 
 // keccak256("PoolCreated(address,address,uint24,int24,address)")
