@@ -16,8 +16,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run Node.js Base v3/v4 Pool & Hook-Bitmask Scanner Tests
-        run: node --test node_bot/test_scanner.mjs
+      - name: Run Node.js Base v3/v4 & Solana/BNB Copy-Engine Tests
+        run: node --test node_bot/test_scanner.mjs node_bot/test_copy_engine.mjs
 
       - name: Install Foundry Toolchain
         uses: foundry-rs/foundry-toolchain@v1
