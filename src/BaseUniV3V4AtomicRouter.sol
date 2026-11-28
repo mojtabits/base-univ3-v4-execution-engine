@@ -58,7 +58,7 @@ contract BaseUniV3V4AtomicRouter {
 
     // Canonical Base Mainnet (Chain ID 8453) protocol constants
     address public constant BASE_WETH          = address(uint160(0x4200000000000000000000000000000000000006));
-    address public constant BASE_UNIV3_FACTORY = address(uint160(0x33128a8f178869897dc68ed026d694621f6fdfd));
+    address public constant BASE_UNIV3_FACTORY = address(uint160(0x0033128a8f178869897dc68ed026d694621f6fdfd));
 
     // Uniswap v4 low-14-bit hook address permission flags
     uint160 public constant BEFORE_SWAP_FLAG               = 1 << 7;

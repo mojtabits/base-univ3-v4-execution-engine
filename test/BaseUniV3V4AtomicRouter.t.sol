@@ -81,7 +81,7 @@ contract BaseUniV3V4AtomicRouterTest {
 
     function testBlocksMaliciousV4CustomDeltaHoneypotHook() public {
         // Low bits 0x0088 = BEFORE_SWAP_FLAG (1<<7) | BEFORE_SWAP_RETURNS_DELTA_FLAG (1<<3)
-        address maliciousHook = address(uint160(0xBEEF000000000000000000000000000000000088));
+        address maliciousHook = 0xBEef000000000000000000000000000000000088;
         PoolKey memory key = PoolKey({
             currency0: address(weth),
             currency1: address(launchToken),
@@ -108,7 +108,7 @@ contract BaseUniV3V4AtomicRouterTest {
 
     function testExecutesV4SwapAndRevertsOnHiddenSellOrTransferTax() public {
         // Standard hook without custom-delta bits (0x0080 = BEFORE_SWAP_FLAG only)
-        address benignHook = address(uint160(0xCAFE000000000000000000000000000000000080));
+        address benignHook = 0xCAFe000000000000000000000000000000000080;
         PoolKey memory key = PoolKey({
             currency0: address(weth),
             currency1: address(launchToken),
