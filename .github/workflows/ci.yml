@@ -1,0 +1,31 @@
+name: Base Uniswap v3 & v4 Foundry + Node.js CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-router-and-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Node.js Base v3/v4 Pool & Hook-Bitmask Scanner Tests
+        run: node --test node_bot/test_scanner.mjs
+
+      - name: Install Foundry Toolchain
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Compile Solidity 0.8.24 (Cancun / EIP-1153) Router
+        run: forge build --sizes
+
+      - name: Run v3/v4 Exploit, Hook-Guard & 256-Run Slippage/Tax Fuzz Suite
+        run: forge test -vvv
